@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enter the Luddenterprise Signal Lab: explore ideas, test scenarios, and map possible next moves.">
+<title>The Signal Lab | Luddenterprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{--lab:#101b1a;--lab2:#192725;--mint:#c5e36b;--ice:#dce8df;--dim:#91a39a;--stroke:#334540}
+body.lab-page{background:var(--lab);color:var(--ice)}
+.lab-page .site-header{background:var(--lab);border-color:var(--stroke)}
+.lab-page .brand{color:var(--ice)}.lab-page .brand-light{color:#92a39b}
+.lab-page .site-header nav{color:#9aaba2}.lab-page .site-header nav a.active{color:var(--mint)}
+.lab-page .site-header nav .nav-cta{background:var(--mint);color:var(--lab)}.lab-page .nav-cta span{color:var(--lab)}
+.lab-wrap{width:min(1180px,86%);margin:auto}
+.lab-topline{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--stroke);font:10px "DM Mono",monospace;letter-spacing:1.5px;color:#91a39a}
+.live-indicator{display:flex;align-items:center;gap:9px}.live-indicator i{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 14px #c5e36b}
+.lab-hero{padding:78px 0 62px;display:grid;grid-template-columns:1fr 300px;gap:50px;align-items:end}
+.lab-kicker,.micro{font:10px "DM Mono",monospace;letter-spacing:1.6px;color:var(--mint);text-transform:uppercase}
+.lab-hero h1{font:800 clamp(48px,7vw,88px)/.98 Manrope,sans-serif;letter-spacing:-5px;margin:22px 0}
+.lab-hero h1 em{font-style:normal;color:var(--mint)}
+.lab-hero p{max-width:610px;color:#a5b4ac;line-height:1.85;font-size:16px}
+.hero-aside{border-left:1px solid var(--stroke);padding:10px 0 10px 25px;color:#91a39a;font-size:12px;line-height:1.8}
+.hero-aside strong{display:block;color:var(--ice);font:600 28px Manrope;margin:10px 0}
+.lab-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;padding-bottom:18px}
+.lab-panel{background:var(--lab2);border:1px solid var(--stroke);padding:26px;position:relative;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.panel-head h2{font:700 17px Manrope;letter-spacing:-.4px;margin:0}
+.panel-id{font:10px "DM Mono",monospace;color:#758a80}
+.signal-list{display:grid;gap:0}
+.signal{display:grid;grid-template-columns:34px 1fr auto;gap:13px;align-items:center;padding:16px 0;border-top:1px solid #30413c}
+.signal-icon{width:32px;height:32px;display:grid;place-items:center;background:#293a34;color:var(--mint);font-size:15px}
+.signal strong{display:block;font-size:13px}.signal small{display:block;color:#90a198;font-size:11px;margin-top:4px}
+.signal-tag{font:9px "DM Mono",monospace;letter-spacing:1px;color:var(--mint);border:1px solid #526347;padding:6px 8px}
+.meter-stack{display:grid;gap:21px}
+.meter-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}.meter-label span:last-child{font:11px "DM Mono",monospace;color:var(--mint)}
+.meter-track{height:5px;background:#344640;overflow:hidden}.meter-fill{height:100%;background:var(--mint);width:50%;transition:width .25s}
+.lab-controls{display:grid;gap:22px}
+.control-row label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}.control-row output{font:12px "DM Mono",monospace;color:var(--mint)}
+input[type=range]{width:100%;accent-color:var(--mint);cursor:pointer}
+.control-hint{font-size:10px;color:#8ea198;margin-top:6px}
+.profile-result{background:#24362f;padding:18px;margin-top:22px;border-left:2px solid var(--mint)}
+.profile-result .micro{font-size:9px}.profile-result h3{font:700 20px Manrope;margin:9px 0}.profile-result p{font-size:11px;line-height:1.7;color:#a8b8ae;margin:0}
+.scenario-section{padding:64px 0 78px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.section-title h2{font:700 32px Manrope;letter-spacing:-1.5px;margin:9px 0 0}.section-title p{font-size:11px;color:#91a39a;max-width:300px;line-height:1.7}
+.scenario-tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+.scenario-tab{border:1px solid var(--stroke);background:transparent;color:#9eafa6;padding:11px 16px;font:10px "DM Mono",monospace;cursor:pointer}
+.scenario-tab[aria-selected=true]{background:var(--mint);color:var(--lab);border-color:var(--mint)}
+.scenario-card{display:grid;grid-template-columns:1fr 1fr;background:#192725;border:1px solid var(--stroke);min-height:250px}
+.scenario-copy{padding:30px}.scenario-copy .micro{font-size:9px}.scenario-copy h3{font:700 25px Manrope;margin:14px 0}.scenario-copy p{font-size:13px;line-height:1.8;color:#9eafa6;max-width:470px}
+.scenario-metrics{padding:30px;border-left:1px solid var(--stroke);display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center}
+.metric{border-bottom:1px solid var(--stroke);padding-bottom:14px}.metric b{font:700 30px Manrope;color:var(--mint);display:block}.metric span{font:9px "DM Mono",monospace;color:#8ea198;letter-spacing:1px}
+.path-section{padding:0 0 85px}.path-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--stroke)}
+.path-step{padding:21px;border-right:1px solid var(--stroke);min-height:160px}.path-step:last-child{border:0}.path-step span{font:10px "DM Mono",monospace;color:var(--mint)}.path-step h3{font:600 14px Manrope;margin:25px 0 8px}.path-step p{font-size:11px;color:#91a39a;line-height:1.65;margin:0}
+.lab-quote{padding:40px;background:#c5e36b;color:#13201b;display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:75px}.lab-quote p{font:700 clamp(20px,3vw,31px)/1.25 Manrope;letter-spacing:-1px;max-width:680px;margin:0}.lab-quote a{font-size:11px;font-weight:700;white-space:nowrap;border-bottom:1px solid #34452c;padding-bottom:7px}
+.lab-page .site-footer{border-top:1px solid var(--stroke);color:#91a39a}.lab-page .footer-brand{color:var(--ice)}
+@media(max-width:780px){.lab-wrap{width:88%}.lab-hero,.lab-grid,.scenario-card{grid-template-columns:1fr}.hero-aside{border-left:0;border-top:1px solid var(--stroke);padding:18px 0 0}.lab-hero{padding:60px 0 40px}.lab-hero h1{letter-spacing:-3px}.scenario-metrics{border-left:0;border-top:1px solid var(--stroke)}.path-grid{grid-template-columns:1fr 1fr}.path-step:nth-child(2){border-right:0}.path-step:nth-child(-n+2){border-bottom:1px solid var(--stroke)}.lab-quote{align-items:flex-start;flex-direction:column}.section-title{display:block}.section-title p{margin-top:15px}}
+@media(max-width:430px){.lab-topline{font-size:8px}.path-grid{grid-template-columns:1fr}.path-step{border-right:0;border-bottom:1px solid var(--stroke)}.path-step:last-child{border:0}.lab-panel{padding:20px}.signal{grid-template-columns:30px 1fr}.signal-tag{grid-column:2;justify-self:start}.scenario-metrics{padding:22px}.site-header nav{gap:12px}}
+</style>
+</head>
+<body class="lab-page">
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">L</span><span>Ludd<span class="brand-light">enterprise</span></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a class="active" href="the-lab.html">The Lab</a><a class="nav-cta" href="contact.html">Get in touch <span>↗</span></a></nav></header>
+<main>
+<div class="lab-wrap">
+<div class="lab-topline"><span>LE / EXPERIMENTAL THINKING UNIT</span><span class="live-indicator"><i></i> INTERACTIVE FIELD GUIDE · 001</span></div>
+<section class="lab-hero"><div><div class="lab-kicker">A space to think in possibilities</div><h1>Welcome to<br>the <em>Signal Lab.</em></h1><p>Not every useful idea arrives fully formed. This is a small interactive playground for sorting signals from noise, stress-testing possible directions, and turning a vague ambition into a sequence of deliberate moves.</p></div><aside class="hero-aside"><span class="micro">CURRENT EXPERIMENT</span><strong>01 / 04</strong>Adjust the inputs. Watch the model respond. Treat the output as a conversation starter—not a prediction.</aside></section>
+<section class="lab-grid">
+<article class="lab-panel"><div class="panel-head"><h2>Signals worth watching</h2><span class="panel-id">SCAN / 01</span></div><div class="signal-list">
+<div class="signal"><span class="signal-icon">⌁</span><div><strong>Friction is information</strong><small>Repeated workarounds may point to an overlooked opportunity.</small></div><span class="signal-tag">OBSERVE</span></div>
+<div class="signal"><span class="signal-icon">◉</span><div><strong>Small patterns compound</strong><small>Look for modest changes that become meaningful over time.</small></div><span class="signal-tag">CONNECT</span></div>
+<div class="signal"><span class="signal-icon">⌘</span><div><strong>Constraints create shape</strong><small>Limits can help clarify what deserves attention first.</small></div><span class="signal-tag">FRAME</span></div>
+<div class="signal"><span class="signal-icon">↗</span><div><strong>Momentum needs a system</strong><small>Progress is easier to sustain when the next move is visible.</small></div><span class="signal-tag">ACT</span></div>
+</div></article>
+<article class="lab-panel"><div class="panel-head"><h2>Operating balance</h2><span class="panel-id">LIVE / 02</span></div><div class="meter-stack">
+<div><div class="meter-label"><span>Clarity of direction</span><span id="clarityValue">68%</span></div><div class="meter-track"><div class="meter-fill" id="clarityMeter" style="width:68%"></div></div></div>
+<div><div class="meter-label"><span>Room to experiment</span><span id="experimentValue">52%</span></div><div class="meter-track"><div class="meter-fill" id="experimentMeter" style="width:52%"></div></div></div>
+<div><div class="meter-label"><span>Execution capacity</span><span id="capacityValue">74%</span></div><div class="meter-track"><div class="meter-fill" id="capacityMeter" style="width:74%"></div></div></div>
+<div><div class="meter-label"><span>External uncertainty</span><span id="uncertaintyValue">39%</span></div><div class="meter-track"><div class="meter-fill" id="uncertaintyMeter" style="width:39%"></div></div></div>
+</div></article>
+</section>
+<section class="lab-grid">
+<article class="lab-panel"><div class="panel-head"><h2>Shape your working model</h2><span class="panel-id">INPUT / 03</span></div><div class="lab-controls">
+<div class="control-row"><label for="focus">Focus <output id="focusOut">65 / 100</output></label><input id="focus" type="range" min="0" max="100" value="65"><div class="control-hint">How clearly is the main objective defined?</div></div>
+<div class="control-row"><label for="capacity">Available capacity <output id="capacityOut">55 / 100</output></label><input id="capacity" type="range" min="0" max="100" value="55"><div class="control-hint">How much time, energy, and resource can be committed?</div></div>
+<div class="control-row"><label for="risk">Appetite for experimentation <output id="riskOut">72 / 100</output></label><input id="risk" type="range" min="0" max="100" value="72"><div class="control-hint">How comfortable is the team with testing uncertain ideas?</div></div>
+</div><div class="profile-result" aria-live="polite"><span class="micro">YOUR CURRENT PROFILE</span><h3 id="profileTitle">Curious builder</h3><p id="profileText">Strong curiosity and a willingness to test. Keep experiments small enough to learn quickly, then double down on what earns its place.</p></div></article>
+<article class="lab-panel"><div class="panel-head"><h2>Decision lens</h2><span class="panel-id">PROMPT / 04</span></div><p style="font-size:13px;line-height:1.8;color:#a5b4ac;margin-top:0">Before committing to a direction, pause on three questions. They are simple by design; the useful work is in answering them honestly.</p>
+<div class="signal-list">
+<div class="signal"><span class="signal-icon">?</span><div><strong>What are we really solving?</strong><small>Separate the visible symptom from the underlying need.</small></div></div>
+<div class="signal"><span class="signal-icon">⌖</span><div><strong>What would change our mind?</strong><small>Define the evidence that would challenge the current idea.</small></div></div>
+<div class="signal"><span class="signal-icon">→</span><div><strong>What is the smallest useful move?</strong><small>Choose a next step that creates information, not just activity.</small></div></div>
+</div></article>
+</section>
+<section class="scenario-section"><div class="section-title"><div><div class="lab-kicker">SCENARIO GENERATOR / 05</div><h2>Try on a different future.</h2></div><p>Select a scenario to change the lens. Each one suggests a different way to approach the same unknown.</p></div>
+<div class="scenario-tabs" role="tablist" aria-label="Choose a scenario"><button class="scenario-tab" role="tab" aria-selected="true" data-scenario="explore">01 · Explore</button><button class="scenario-tab" role="tab" aria-selected="false" data-scenario="focus">02 · Focus</button><button class="scenario-tab" role="tab" aria-selected="false" data-scenario="rethink">03 · Rethink</button></div>
+<div class="scenario-card" aria-live="polite"><div class="scenario-copy"><span class="micro" id="scenarioCode">SCENARIO A / WIDE LENS</span><h3 id="scenarioTitle">Explore the edges.</h3><p id="scenarioText">When the destination is not yet obvious, widen the field of view. Gather perspectives, map adjacent possibilities, and run low-cost tests before choosing a lane.</p></div><div class="scenario-metrics"><div class="metric"><b id="metricOne">3–5</b><span id="metricOneLabel">SMALL TESTS</span></div><div class="metric"><b id="metricTwo">2 wk</b><span id="metricTwoLabel">LEARNING WINDOW</span></div><div class="metric"><b id="metricThree">Wide</b><span id="metricThreeLabel">SEARCH PATTERN</span></div><div class="metric"><b id="metricFour">Low</b><span id="metricFourLabel">INITIAL COMMITMENT</span></div></div></div>
+</section>
+<section class="path-section"><div class="section-title"><div><div class="lab-kicker">FROM SIGNAL TO STEP / 06</div><h2>A route through the fog.</h2></div><p>A repeatable sequence for moving from interesting observation to an informed next action.</p></div><div class="path-grid">
+<div class="path-step"><span>PHASE 01</span><h3>Notice</h3><p>Collect observations without rushing to explain them.</p></div><div class="path-step"><span>PHASE 02</span><h3>Connect</h3><p>Look for recurring themes, tensions, and unmet needs.</p></div><div class="path-step"><span>PHASE 03</span><h3>Test</h3><p>Design a small experiment that can teach you something.</p></div><div class="path-step"><span>PHASE 04</span><h3>Commit</h3><p>Use what you learned to choose the next deliberate move.</p></div>
+</div></section>
+<section class="lab-quote"><p>“Clarity is not always knowing the answer. Sometimes it is knowing what to test next.”</p><a href="contact.html">BRING US A QUESTION ↗</a></section>
+</div>
+</main>
+<footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">L</span><span>Ludd<span class="brand-light">enterprise</span></span></a><span>Thoughtful work. Forward momentum.</span><span>© 2026 Luddenterprise</span></footer>
+<script>
+(() => {
+const inputs = ["focus","capacity","risk"];
+const $ = id => document.getElementById(id);
+function updateModel(){
+ const f=+$("focus").value,c=+$("capacity").value,r=+$("risk").value;
+ $("focusOut").textContent=f+" / 100";$("capacityOut").textContent=c+" / 100";$("riskOut").textContent=r+" / 100";
+ const clarity=Math.round((f*.78)+(c*.22)), experiment=Math.round((r*.82)+((100-f)*.18)), execution=Math.round(c*.8+f*.2), uncertainty=Math.round(100-((f*.35)+(c*.25)+(r*.15)));
+ [["clarity",clarity],["experiment",experiment],["capacity",execution],["uncertainty",uncertainty]].forEach(([key,val])=>{$(key+"Value").textContent=val+"%";$(key+"Meter").style.width=val+"%"});
+ let title,copy;
+ if(f<35){title="Open explorer";copy="The goal is still taking shape. Prioritize listening and discovery; resist the urge to over-engineer a plan before the problem is clear."}
+ else if(c<35){title="Lean navigator";copy="Direction is emerging, but capacity is tight. Protect attention, reduce the number of active bets, and choose a very small next step."}
+ else if(r>75&&f>55){title="Curious builder";copy="Strong curiosity and a willingness to test. Keep experiments small enough to learn quickly, then double down on what earns its place."}
+ else if(f>70&&c>65){title="Focused operator";copy="A clear direction and meaningful capacity create room for execution. Set milestones, make ownership visible, and review progress often."}
+ else{title="Adaptive strategist";copy="You have a mix of direction and flexibility. Keep the plan light, make assumptions explicit, and revisit the balance as new information arrives."}
+ $("profileTitle").textContent=title;$("profileText").textContent=copy;
+}
+inputs.forEach(id=>$(id).addEventListener("input",updateModel));
+const scenarios={
+ explore:{code:"SCENARIO A / WIDE LENS",title:"Explore the edges.",text:"When the destination is not yet obvious, widen the field of view. Gather perspectives, map adjacent possibilities, and run low-cost tests before choosing a lane.",metrics:[["3–5","SMALL TESTS"],["2 wk","LEARNING WINDOW"],["Wide","SEARCH PATTERN"],["Low","INITIAL COMMITMENT"]]},
+ focus:{code:"SCENARIO B / NARROW LENS",title:"Make the next move count.",text:"When there are too many competing priorities, reduce the field. Name the one outcome that matters most, pause low-value work, and make progress visible.",metrics:[["1","PRIMARY BET"],["30 d","REVIEW WINDOW"],["Narrow","SEARCH PATTERN"],["Medium","INITIAL COMMITMENT"]]},
+ rethink:{code:"SCENARIO C / REFRAME",title:"Change the question.",text:"When effort is high but progress is flat, revisit the assumptions. Talk to people closest to the problem, challenge the default approach, and redesign the experiment.",metrics:[["2","CORE ASSUMPTIONS"],["1 wk","DISCOVERY WINDOW"],["Fresh","SEARCH PATTERN"],["Small","INITIAL COMMITMENT"]]}
+};
+document.querySelectorAll(".scenario-tab").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".scenario-tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));
+ const s=scenarios[btn.dataset.scenario];$("scenarioCode").textContent=s.code;$("scenarioTitle").textContent=s.title;$("scenarioText").textContent=s.text;
+ s.metrics.forEach((m,i)=>{$("metric"+["One","Two","Three","Four"][i]).textContent=m[0];$("metric"+["One","Two","Three","Four"][i]+"Label").textContent=m[1]});
+}));
+updateModel();
+})();
+</script>
+</body></html>

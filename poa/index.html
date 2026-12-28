@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hidden Oak Estates HOA resident portal, community information, and Colleyville updates.">
+<title>Hidden Oak Estates | Resident Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="poa.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar"><a class="wordmark" href="index.html"><span class="crest">H</span><span>HIDDEN OAK <small>ESTATES · COLLEYVILLE, TEXAS</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a class="selected" href="index.html">Home</a><a href="rules.html">HOA Rules</a><a href="colleyville.html">Colleyville News</a><a href="#resident-login" class="nav-login">Resident Login ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">A NEIGHBORHOOD COMMUNITY</p><h1>Welcome<br>to <em>Hidden Oak.</em></h1><p class="lead">A place to stay connected, find community information, and keep up with what's happening around Colleyville.</p><div class="hero-actions"><a class="btn btn-primary" href="#resident-login">Resident portal <span>→</span></a><a class="underlink" href="rules.html">Community guidelines ↗</a></div><div class="hero-foot"><span class="leaf-dot"></span> Hidden Oak Estates · Colleyville, TX</div></div>
+<div class="hero-image"><div class="image-wash"></div><div class="image-caption"><span>WELCOME HOME</span><strong>Rooted in community.</strong></div><div class="image-stamp">HOE<br><small>TX</small></div></div>
+</section>
+<section class="quick section"><div class="section-head"><div><p class="eyebrow">COMMUNITY AT A GLANCE</p><h2>Your neighborhood,<br>all in one place.</h2></div><p>Useful information for residents and neighbors, gathered in one convenient place.</p></div><div class="tile-grid">
+<a class="tile" href="rules.html"><span class="tile-no">01 / GUIDELINES</span><span class="tile-icon">⌂</span><h3>HOA rules &amp; documents</h3><p>Review community standards, architectural guidance, and association information.</p><b>Explore guidelines →</b></a>
+<a class="tile" href="colleyville.html"><span class="tile-no">02 / LOCAL</span><span class="tile-icon">◌</span><h3>Around Colleyville</h3><p>City announcements, public safety updates, events, and local information.</p><b>See local updates →</b></a>
+<a class="tile" href="#resident-login"><span class="tile-no">03 / RESIDENTS</span><span class="tile-icon">↗</span><h3>Resident portal</h3><p>Sign in to access the resident area. Secure access is being configured.</p><b>Go to login →</b></a>
+</div></section>
+<section class="notice-band"><div><p class="eyebrow">A NOTE TO RESIDENTS</p><h2>Good neighborhoods<br>grow together.</h2></div><p>This site is a community information hub. Official association notices, adopted governing documents, payment services, and board communications should be confirmed through the HOA's authorized channels.</p></section>
+<section class="login-section section" id="resident-login"><div class="login-intro"><p class="eyebrow">PRIVATE RESIDENT ACCESS</p><h2>Welcome<br>back home.</h2><p>Sign in using your registered email address. Residents can also enroll an authenticator app such as Google Authenticator for an additional verification step.</p><div class="security-note"><span>✦</span><div><strong>Two ways to verify</strong><small>Email one-time code or a six-digit authenticator code.</small></div></div></div>
+<div class="login-card"><div class="login-card-head"><span class="lock-icon">⌑</span><div><h3>Resident sign in</h3><p>Secure access for Hidden Oak Estates residents</p></div></div>
+<div class="config-warning" id="configWarning">Portal authentication is not yet connected. The site owner must add the association's Supabase project settings before residents can sign in.</div>
+<form id="emailForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn btn-primary full" type="submit" id="sendCode">Email me a sign-in code <span>→</span></button></form>
+<form id="verifyForm" class="hidden"><label for="emailCode">Email verification code</label><input id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" required><button class="btn btn-primary full" type="submit">Verify and sign in <span>→</span></button></form>
+<div class="login-divider"><span>OR</span></div>
+<form id="totpForm"><label for="totpCode">Authenticator code</label><input id="totpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit Google Authenticator code"><button class="btn btn-outline full" type="submit">Verify authenticator code</button></form>
+<p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+<div id="residentArea" class="resident-area hidden"><div class="signed-in"><span class="status-dot"></span> Signed in</div><h3>Resident dashboard</h3><p id="residentEmail"></p><div class="resident-actions"><button class="btn btn-outline" id="enrollTotp" type="button">Set up Google Authenticator</button><button class="btn btn-quiet" id="signOut" type="button">Sign out</button></div><div id="totpSetup" class="hidden"><p>Scan this QR code with Google Authenticator, then enter the six-digit code below to finish enrollment.</p><img id="totpQr" alt="Authenticator enrollment QR code"><input id="setupCode" inputmode="numeric" maxlength="6" placeholder="6-digit code"><button class="btn btn-primary full" id="confirmTotp" type="button">Confirm authenticator setup</button></div></div>
+<p class="privacy-copy">Never share a verification code. Access is limited to accounts approved by the association administrator.</p></div></section>
+</main>
+<footer class="footer"><a class="wordmark footer-mark" href="index.html"><span class="crest">H</span><span>HIDDEN OAK <small>ESTATES · COLLEYVILLE, TEXAS</small></span></a><span>Community information hub</span><span>© <span id="year"></span> Hidden Oak Estates</span></footer>
+<script>
+(() => {
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const configured = /^https:\/\//.test(SUPABASE_URL) && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+document.querySelector(".menu-toggle").addEventListener("click", e => {const nav=document.querySelector(".nav");const open=nav.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(open));});
+let client=null, pendingEmail="", factorId="";
+if(configured && window.supabase) {
+ client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ $("configWarning").classList.add("hidden");
+}
+const message = (s, bad=false) => { $("formMessage").textContent=s; $("formMessage").className="form-message"+(bad?" error":""); };
+const showDashboard = async user => {
+ $("emailForm").classList.add("hidden"); $("verifyForm").classList.add("hidden"); $("totpForm").classList.add("hidden");
+ $("residentArea").classList.remove("hidden"); $("residentEmail").textContent=user.email||"Resident account";
+ const {data}=await client.auth.mfa.listFactors();
+ const verified=(data?.totp||[]).find(f=>f.status==="verified");
+ $("enrollTotp").textContent=verified?"Authenticator enrolled":"Set up Google Authenticator";
+ if(verified) factorId=verified.id;
+};
+if(client) client.auth.onAuthStateChange(async (event,session) => {
+ if(session?.user && event!=="SIGNED_OUT") {
+  const {data}=await client.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(data?.nextLevel==="aal2" && data?.currentLevel!=="aal2") {
+   const {data:factors}=await client.auth.mfa.listFactors();
+   const factor=(factors?.totp||[]).find(f=>f.status==="verified");
+   if(factor){factorId=factor.id; $("totpForm").classList.remove("hidden"); $("emailForm").classList.add("hidden"); $("verifyForm").classList.add("hidden"); message("Enter your authenticator code to complete sign-in.");return;}
+  }
+  await showDashboard(session.user);
+ }
+});
+$("emailForm").addEventListener("submit",async e=>{
+ e.preventDefault(); if(!client){message("Authentication is not configured yet. Please contact the site administrator.",true);return;}
+ pendingEmail=$("email").value.trim();
+ const {error}=await client.auth.signInWithOtp({email:pendingEmail,options:{shouldCreateUser:false}});
+ if(error){message(error.message,true);return;}
+ $("emailForm").classList.add("hidden"); $("verifyForm").classList.remove("hidden"); message("A sign-in code has been sent to "+pendingEmail+".");
+});
+$("verifyForm").addEventListener("submit",async e=>{
+ e.preventDefault(); if(!client)return message("Authentication is not configured.",true);
+ const {data,error}=await client.auth.verifyOtp({email:pendingEmail,token:$("emailCode").value.trim(),type:"email"});
+ if(error){message(error.message,true);return;} if(data.user) await showDashboard(data.user); message("You're signed in.");
+});
+$("totpForm").addEventListener("submit",async e=>{
+ e.preventDefault(); if(!client||!factorId)return message("Sign in with your email first, or enroll an authenticator.",true);
+ const {data:challenge,error:ce}=await client.auth.mfa.challenge({factorId}); if(ce)return message(ce.message,true);
+ const {error}=await client.auth.mfa.verify({factorId,challengeId:challenge.id,code:$("totpCode").value.trim()});
+ if(error){message(error.message,true);return;} $("totpForm").classList.add("hidden"); const {data}=await client.auth.getUser(); if(data.user)await showDashboard(data.user);message("Authenticator verified.");
+});
+$("enrollTotp").addEventListener("click",async()=>{
+ if(!client)return; const {data,error}=await client.auth.mfa.enroll({factorType:"totp",friendlyName:"Hidden Oak resident authenticator"});
+ if(error)return message(error.message,true); factorId=data.id; $("totpQr").src=data.totp.qr_code; $("totpSetup").classList.remove("hidden");
+});
+$("confirmTotp").addEventListener("click",async()=>{
+ const {data:challenge,error:ce}=await client.auth.mfa.challenge({factorId}); if(ce)return message(ce.message,true);
+ const {error}=await client.auth.mfa.verify({factorId,challengeId:challenge.id,code:$("setupCode").value.trim()});
+ if(error)return message(error.message,true); $("totpSetup").classList.add("hidden"); $("enrollTotp").textContent="Authenticator enrolled"; message("Authenticator app successfully enrolled.");
+});
+$("signOut").addEventListener("click",async()=>{await client.auth.signOut();$("residentArea").classList.add("hidden");$("emailForm").classList.remove("hidden");$("totpForm").classList.remove("hidden");message("You have signed out.");});
+if(client) client.auth.getSession().then(async({data})=>{if(data.session)await showDashboard(data.session.user);});
+})();
+</script>
+</body></html>

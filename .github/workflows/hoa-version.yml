@@ -1,0 +1,53 @@
+name: HOA version tracker
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "poa/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hoa-version-tracker
+  cancel-in-progress: false
+
+jobs:
+  bump-version:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Increment HOA version
+        id: version
+        shell: bash
+        run: |
+          file="poa/VERSION"
+          current="$(tr -d '[:space:]' < "$file")"
+          if [[ ! "$current" =~ ^([0-9]+)\.([0-9]+)$ ]]; then
+            echo "Expected poa/VERSION to contain MAJOR.MINOR (for example 1.3); found: $current"
+            exit 1
+          fi
+          major="${BASH_REMATCH[1]}"
+          minor="${BASH_REMATCH[2]}"
+          next="$major.$((minor + 1))"
+          printf '%s\n' "$next" > "$file"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Commit updated version
+        env:
+          CURRENT_VERSION: ${{ steps.version.outputs.current }}
+          NEXT_VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poa/VERSION
+          git commit -m "chore(hoa): bump version v$CURRENT_VERSION to v$NEXT_VERSION [skip ci]"
+          git push

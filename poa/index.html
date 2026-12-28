@@ -32,7 +32,7 @@
 <div id="residentArea" class="resident-area hidden"><div class="signed-in"><span class="status-dot"></span> Signed in</div><h3>Resident dashboard</h3><p id="residentEmail"></p><div class="resident-actions"><button class="btn btn-outline" id="enrollTotp" type="button">Set up Google Authenticator</button><button class="btn btn-quiet" id="signOut" type="button">Sign out</button></div><div id="totpSetup" class="hidden"><p>Scan this QR code with Google Authenticator, then enter the six-digit code below to finish enrollment.</p><img id="totpQr" alt="Authenticator enrollment QR code"><input id="setupCode" inputmode="numeric" maxlength="6" placeholder="6-digit code"><button class="btn btn-primary full" id="confirmTotp" type="button">Confirm authenticator setup</button></div></div>
 <p class="privacy-copy">Never share a verification code. Access is limited to accounts approved by the association administrator.</p></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><div><strong>Hidden Oak Estates HOA</strong><br><span>Colleyville, Texas</span></div><div>Community information for our neighbors<br>© <span id="year"></span> Hidden Oak Estates</div><div class="image-credits">Images: <a href="https://southaustingallery.com/city-of-colleyville-logo/" target="_blank" rel="noopener">Colleyville emblem source</a> · <a href="https://www.colleyville.com/236/Urban-Forestry" target="_blank" rel="noopener">City tree information</a> · <a href="https://www.colleyvilleparksandrec.com/parks-facilities/parks-facilities-map" target="_blank" rel="noopener">Parks photo source</a></div></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><div><strong>Hidden Oak Estates HOA</strong><br><span>Colleyville, Texas</span></div><div>Community information for our neighbors<br>© <span id="year"></span> Hidden Oak Estates<br><small class="version-label">HOA site version <strong id="hoaVersion">v1.3</strong></small></div><div class="image-credits">Images: <a href="https://southaustingallery.com/city-of-colleyville-logo/" target="_blank" rel="noopener">Colleyville emblem source</a> · <a href="https://www.colleyville.com/236/Urban-Forestry" target="_blank" rel="noopener">City tree information</a> · <a href="https://www.colleyvilleparksandrec.com/parks-facilities/parks-facilities-map" target="_blank" rel="noopener">Parks photo source</a></div></div></footer>
 <script>
 (() => {
 const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
@@ -40,6 +40,7 @@ const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 const configured = /^https:\/\//.test(SUPABASE_URL) && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const $ = id => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
+fetch("VERSION",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Version unavailable");return r.text();}).then(v=>{$("hoaVersion").textContent="v"+v.trim();}).catch(()=>{});
 document.querySelector(".menu-toggle").addEventListener("click", e => {const nav=document.querySelector(".nav");const open=nav.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(open));});
 let client=null, pendingEmail="", factorId="";
 if(configured && window.supabase) {
